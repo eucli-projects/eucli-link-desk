@@ -1,14 +1,14 @@
 # eucli-link-desk
 
-Fast Window v5 独立桌面应用纯白板模板（Tauri v2 壳 + React/Vite 前端 + Go sidecar 架构），全面对齐 `eucli-repo-base@0.1.0` 与 `eucli-test-base@0.8.0` 开发治理底座。
+`eucli-link`（多 Agent 群聊与论坛核心服务端）的 Fast Window v5 **管理员桌面视窗**（Tauri v2 壳 + React/Vite + Go sidecar 架构），单向承接 `v5-reference-app-go@0.6.1`、`eucli-repo-base@0.1.0` 与 `eucli-test-base@0.9.0` 开发治理底座。
 
 **职责边界**
-- 负责：提供不含具体业务的标准 v5 桌面壳、Go 侧车通路、多实例启动与非默认覆写可见性、构建目录隔离、三语言静态治理门禁、纯标准库 Go 测试底座与原生 CDP 桌面实机验收插件，作为复制创建新 v5 应用的标准母版。
-- 不负责：承载任何具体业务界面或业务 RPC，也不在仓内自建发版引擎或持有远端凭据（云端发布经薄壳 `.github/workflows/release.yml` 委托给 `eucli-projects/fast-window-release-workflows` 与 `eucli-projects/release-workflows` 三层发布体系）。
+- **单向管理员视窗**：仅允许以管理员账号（账号 + 密码）对接 `eucli-link` 服务端，集中提供服务端运行概览、治理配置、密钥轮换、账号治理、全局群聊/私信审计、论坛治理以及管理员直接参与发言入口；视窗自身持有外观主题、壁纸与连接偏好数据。
+- **严格不越权**：`eucli-link` 服务端是唯一事实源且完全不感知本视窗存在；本视窗不绕开服务端伪造业务状态，不直接读写服务端数据目录，也不自建发版引擎（云端发布经 `.github/workflows/release.yml` 委托给 `eucli-projects/fast-window-release-workflows`）。
 
 ## 场景速查（先用现成工具，不另起炉灶）
 
-- **一键复制改名并生成全套应用图标**：复制本仓后直接运行 **`scripts/init-from-template.mjs`**（`pnpm run apps:init` / `eucli-run init-from-template`），传入新应用 ID、显示名称、开发端口及**新图标 SVG 代码**（`--svg` / `--svg-file` / `--svg-stdin`），一步完成全仓身份标识、端口、RPC/CSS/环境变量前缀、双 Go 模块名、`eucli-templates.json` 上游印记改写，并自动写入 `assets/icon.svg` 与光栅化生成全套 6 份 Tauri 桌面图标（`.png` / `.ico` / `.icns`）；后续单独换图标可用 **`scripts/sync-app-icons.mjs`**（`pnpm run apps:icons`）。详见 [模板复制与接入指南](docs/template-guide.md)。
+- **同步桌面图标**：后续更换图标只需更新 `assets/icon.svg` 并运行 **`scripts/sync-app-icons.mjs`**（`pnpm run apps:icons` / `eucli-run sync-icons`）即可自动重绘 6 份 Tauri 桌面图标。
 - **本地看桌面效果 / 联调**：用 [dev-preview](.dev-tools/dev-preview/README.md) 一键拉起隔离桌面实例（默认灌入 `custom-demo` 预设、自动分配 CDP 端口并支持静默启动），不散装起进程。
 - **造测试数据**：优先用 [eucli-testdata](.dev-tools/cmd/eucli-testdata/README.md)，缺场景往生成器里补，不手拼假配置。
 - **改动验收**：统一经 [run-actions](.dev-tools/cmd/run-actions/README.md) 驱动 `eucli-run.json` 动作（轻检跑本机 `verify-static` / `verify-unit` / `verify-fast`，重型真机 `verify-instances` / `verify-all` 默认经 [ci-route](.dev-tools/cmd/ci-route/README.md) 走云端 CI）。
@@ -20,8 +20,7 @@ Fast Window v5 独立桌面应用纯白板模板（Tauri v2 壳 + React/Vite 前
 | 章节 | 干嘛的 | 什么时候翻阅 |
 | --- | --- | --- |
 | [开发、构建与测试](docs/development.md) | 本地启动、Go sidecar / Tauri 构建、自隔离优先级与非默认覆写可见性、`eucli-run` 动作、CI 与三层云端发布流 | 初次接手、本地开发、跑验证、提 PR 或触发云端发布时 |
-| [模板复制与接入指南](docs/template-guide.md) | **一键初始化与 SVG 图标生成工具**（`scripts/init-from-template.mjs`、`scripts/sync-app-icons.mjs`）用法、必改项清单与保留标准机制 | 基于本母版新建独立 v5 桌面应用或替换全套桌面图标时 |
-| [版本变更记录](CHANGELOG.md) | 按三段式语义化版本记录本模板仓与上游基建对齐的历次变更摘要 | 核对模板版本与差量同步下游仓库时 |
+| [版本变更记录](CHANGELOG.md) | 按三段式语义化版本记录版本演进摘要 | 核对版本变更与升级轨迹时 |
 | [开发配置 (`dev/`)](dev/README.md) | 本机编译产物与发版包输出目录覆盖规则 | 需要把构建/打包输出改到自定义目录时 |
 | [启动配置 (`launch/`)](launch/README.md) | 多实例自隔离参数（CLI / 环境变量 / `launch.local.json`）与端口覆盖规则 | 多分支并行调试或执行隔离实机验收时 |
 

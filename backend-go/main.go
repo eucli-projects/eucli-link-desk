@@ -28,6 +28,7 @@ const (
 
 type service struct {
 	dataDir string
+	remote  *remoteProxy
 	mu      sync.Mutex
 }
 
@@ -104,7 +105,7 @@ func run() error {
 	}
 	defer func() { _ = dirLock.Close() }()
 
-	svc := &service{dataDir: cfg.DataDir}
+	svc := &service{dataDir: cfg.DataDir, remote: newRemoteProxy(cfg.DataDir)}
 	if err := svc.ensureReady(); err != nil {
 		return err
 	}
@@ -150,7 +151,7 @@ func newService() (*service, error) {
 	if err != nil {
 		return nil, fmt.Errorf("resolve data dir failed: %w", err)
 	}
-	return &service{dataDir: abs}, nil
+	return &service{dataDir: abs, remote: newRemoteProxy(abs)}, nil
 }
 
 func handleConnection(conn *websocket.Conn, svc *service) {
@@ -249,6 +250,12 @@ func (svc *service) dispatch(method string, params json.RawMessage) (any, error)
 		}
 		return map[string]any{"ok": true, "relPath": payload.RelPath}, nil
 	default:
+		if strings.HasPrefix(method, "linkdesk.remote.") {
+			if svc.remote == nil {
+				svc.remote = newRemoteProxy(svc.dataDir)
+			}
+			return svc.remote.dispatch(method, params)
+		}
 		return nil, fmt.Errorf("unknown method: %s", method)
 	}
 }

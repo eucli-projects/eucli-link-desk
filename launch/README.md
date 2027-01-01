@@ -37,4 +37,4 @@
 
 自动化隔离验收由纯 Go 底座 [verify-isolation](../.dev-tools/cmd/verify-isolation/README.md) 与真机应用隔离原子 [verify-app-isolation](../.dev-tools/general-verification-tools/verify-app-isolation/README.md) 双重守护。
 
-<!-- edm-dep: launch/launch.example.json @ 15f1af3c57c9 -->
+<!-- edm-dep: launch/launch.example.json @ 49fc44f6b359 -->
