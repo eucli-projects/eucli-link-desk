@@ -1,0 +1,31 @@
+[package]
+name = "eucli-link-desk"
+version = "0.1.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+tauri = { version = "2.13", features = ["tray-icon"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["process", "io-util", "time", "macros"] }
+rfd = "0.14"
+getrandom = "0.3"
+open = "5"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+# 优化 tauri-macros / tauri-codegen 编译期 Brotli 内嵌前端资源压缩，避免默认 opt-level = 0 单核耗时。
+[profile.release.build-override]
+opt-level = 2
+
+[lints.clippy]
+cognitive_complexity = "deny"
+dbg_macro = "deny"
+disallowed_methods = "deny"
+todo = "deny"
+unimplemented = "deny"

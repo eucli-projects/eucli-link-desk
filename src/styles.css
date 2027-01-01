@@ -1,0 +1,6 @@
+/* 样式层严禁硬编码颜色：全部色值由 src/theme/presets.ts 派生并由 ThemeStyle 注入 :root 语义变量。 */
+@import './styles/base.css';
+@import './styles/settings-controls.css';
+@import './styles/theme-editor.css';
+@import './styles/wallpaper-modal.css';
+@import './styles/overlays-widgets.css';

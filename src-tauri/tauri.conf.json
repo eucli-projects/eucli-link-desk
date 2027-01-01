@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "eucli-link Desk",
+  "version": "0.1.0",
+  "identifier": "com.fastwindow.euclilinkdesk",
+  "build": {
+    "beforeDevCommand": "pnpm run build:backend && pnpm run build:resources && pnpm run dev",
+    "devUrl": "http://127.0.0.1:1445",
+    "beforeBuildCommand": "pnpm run build:ui",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "eucli-link Desk",
+        "width": 920,
+        "height": 620,
+        "decorations": false,
+        "resizable": true,
+        "visible": false,
+        "skipTaskbar": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "externalBin": [
+      "binaries/eucli-link-desk-backend"
+    ],
+    "resources": {
+      "../assets/": "assets"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico",
+      "icons/icon.png"
+    ]
+  }
+}
