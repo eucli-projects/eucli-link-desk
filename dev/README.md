@@ -25,4 +25,4 @@
 
 非法 JSON、未知配置项或空字符串路径均立即报错，绝不静默忽略或回退默认位置。
 
-<!-- edm-dep: dev/dev.example.json @ 15f1af3c57c9 -->
+<!-- edm-dep: dev/dev.example.json @ 49fc44f6b359 -->

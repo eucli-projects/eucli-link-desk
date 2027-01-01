@@ -39,6 +39,8 @@ import {
   resolveActiveWallpaper,
   type WallpaperSettingsModel,
 } from './wallpaper'
+import { AdminWorkspace } from './workspace/AdminWorkspace'
+import type { RemoteSessionInfo } from './workspace/types'
 import './styles.css'
 
 function currentAppWindow() {
@@ -67,6 +69,7 @@ function AppShell() {
     defaultWallpaperSettings,
   )
   const [health, setHealth] = React.useState<Record<string, unknown> | null>(null)
+  const [remoteSession, setRemoteSession] = React.useState<RemoteSessionInfo | null>(null)
   const [client, setClient] = React.useState<DirectClient | null>(null)
   const [phase, setPhase] = React.useState<BackendPhase>('starting')
   const [busy, setBusy] = React.useState(false)
@@ -128,13 +131,15 @@ function AppShell() {
     try {
       if (options?.restartBackend && isTauriRuntime()) await invoke('restart_backend')
       const nextClient = await createDirectClient()
-      const [nextSettings, nextHealth] = await Promise.all([
+      const [nextSettings, nextHealth, nextRemote] = await Promise.all([
         nextClient.request<ReferenceSettings>('linkdesk.settings.get'),
         nextClient.request<Record<string, unknown>>('linkdesk.health'),
+        nextClient.request<RemoteSessionInfo>('linkdesk.remote.session').catch(() => null),
       ])
       setClient(nextClient)
       applyLoadedSettings(nextSettings, nextClient)
       setHealth(nextHealth)
+      setRemoteSession(nextRemote)
       setPhase('ready')
       await refreshStatus()
       if (options?.successMessage) {
@@ -348,7 +353,13 @@ function AppShell() {
               onPickDataDir={pickDataDir}
               onRestartBackend={restartBackend}
             />
-          ) : null}
+          ) : (
+            <AdminWorkspace
+              client={client}
+              session={remoteSession}
+              onSessionChange={setRemoteSession}
+            />
+          )}
         </div>
 
         <AppFeedback

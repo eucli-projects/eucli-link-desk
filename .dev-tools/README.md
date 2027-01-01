@@ -50,4 +50,4 @@ go -C .dev-tools test -count=1 ./...
 go -C .dev-tools run ./cmd/run-actions --root .. atom-test-app-plugins
 ```
 
-<!-- edm-dep: .dev-tools/adapter.toml @ 15f1af3c57c9 -->
+<!-- edm-dep: .dev-tools/adapter.toml @ 49fc44f6b359 -->
